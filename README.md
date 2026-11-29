@@ -1,6 +1,6 @@
-# OOP-FINAL-PROJECT
+# CleanDS
 
-## What is [Data Cleaning Package name]?
+## What is CleanDS?
 
 ### The Goal
 
@@ -18,8 +18,3 @@ Developed using Object-Oriented Programming (OOP) principles, DataMend aims to d
 - Data Exporting
 
 ### Running the application
-
-1.)
-2.)
-3.)
-4.)
