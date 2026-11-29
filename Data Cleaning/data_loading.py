@@ -70,3 +70,18 @@ class Dataset:
     def __getitem__(self, key):
         """Allows access to dataset columns."""
         return self._data[key]
+
+
+
+from io import StringIO
+import pandas as pd
+
+csv_data = """Name,Age,Grade
+Michael,20,95
+James,21,88
+Claire,19,92
+"""
+
+data = pd.read_csv(StringIO(csv_data))
+
+print(data)
