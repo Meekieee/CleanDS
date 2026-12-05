@@ -1,7 +1,7 @@
 
 import pandas as pd
 from pathlib import Path
-
+from io import StringIO
 
 class Dataset:
     """
@@ -41,6 +41,8 @@ class Dataset:
 
     def preview(self, n=5):
         """Displays the first n rows of the dataset."""
+        if isinstance(n, bool) or not isinstance(n, int) or n < 0:
+            raise ValueError("n must be a non-negative integer.")
         return self._data.head(n)
 
     def get_columns(self):
@@ -53,7 +55,9 @@ class Dataset:
 
     def get_info(self):
         """Returns information about the dataset."""
-        return self._data.info()
+        buffer = StringIO()
+        self._data.info(buf=buffer)
+        return buffer.getvalue()
 
     def get_data(self):
         """Returns the actual DataFrame."""
@@ -70,18 +74,3 @@ class Dataset:
     def __getitem__(self, key):
         """Allows access to dataset columns."""
         return self._data[key]
-
-
-
-from io import StringIO
-import pandas as pd
-
-csv_data = """Name,Age,Grade
-Michael,20,95
-James,21,88
-Claire,19,92
-"""
-
-data = pd.read_csv(StringIO(csv_data))
-
-print(data)
